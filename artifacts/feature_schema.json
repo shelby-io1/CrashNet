@@ -1,0 +1,332 @@
+{
+  "features": [
+    {
+      "name": "speed_limit",
+      "label": "Speed limit",
+      "group": "Road & Speed",
+      "kind": "range",
+      "min": 20.0,
+      "max": 70.0,
+      "step": 1,
+      "default": 30,
+      "unit": "mph",
+      "allowed_values": [
+        20,
+        30,
+        40,
+        50,
+        60,
+        70
+      ]
+    },
+    {
+      "name": "road_type",
+      "label": "Road type",
+      "group": "Road & Speed",
+      "kind": "select",
+      "default": 6,
+      "options": [
+        {
+          "value": 1,
+          "label": "Roundabout"
+        },
+        {
+          "value": 2,
+          "label": "One-way street"
+        },
+        {
+          "value": 3,
+          "label": "Dual carriageway"
+        },
+        {
+          "value": 6,
+          "label": "Single carriageway"
+        },
+        {
+          "value": 7,
+          "label": "Slip road"
+        }
+      ]
+    },
+    {
+      "name": "first_road_class",
+      "label": "Road class",
+      "group": "Road & Speed",
+      "kind": "select",
+      "default": 3,
+      "options": [
+        {
+          "value": 1,
+          "label": "Motorway"
+        },
+        {
+          "value": 2,
+          "label": "A(M) road"
+        },
+        {
+          "value": 3,
+          "label": "A road"
+        },
+        {
+          "value": 4,
+          "label": "B road"
+        },
+        {
+          "value": 5,
+          "label": "C road"
+        },
+        {
+          "value": 6,
+          "label": "Unclassified"
+        }
+      ]
+    },
+    {
+      "name": "weather_conditions",
+      "label": "Weather",
+      "group": "Weather & Lighting",
+      "kind": "select",
+      "default": 1,
+      "options": [
+        {
+          "value": 1,
+          "label": "Fine, no high winds"
+        },
+        {
+          "value": 2,
+          "label": "Rain, no high winds"
+        },
+        {
+          "value": 3,
+          "label": "Snow, no high winds"
+        },
+        {
+          "value": 4,
+          "label": "Fine with high winds"
+        },
+        {
+          "value": 5,
+          "label": "Rain with high winds"
+        },
+        {
+          "value": 6,
+          "label": "Snow with high winds"
+        },
+        {
+          "value": 7,
+          "label": "Fog or mist"
+        },
+        {
+          "value": 8,
+          "label": "Other"
+        }
+      ]
+    },
+    {
+      "name": "light_conditions",
+      "label": "Lighting",
+      "group": "Weather & Lighting",
+      "kind": "select",
+      "default": 1,
+      "options": [
+        {
+          "value": 1,
+          "label": "Daylight"
+        },
+        {
+          "value": 4,
+          "label": "Dark, lights lit"
+        },
+        {
+          "value": 5,
+          "label": "Dark, lights unlit"
+        },
+        {
+          "value": 6,
+          "label": "Dark, no lighting"
+        }
+      ]
+    },
+    {
+      "name": "road_surface_conditions",
+      "label": "Road surface",
+      "group": "Weather & Lighting",
+      "kind": "select",
+      "default": 1,
+      "options": [
+        {
+          "value": 1,
+          "label": "Dry"
+        },
+        {
+          "value": 2,
+          "label": "Wet or damp"
+        },
+        {
+          "value": 3,
+          "label": "Snow"
+        },
+        {
+          "value": 4,
+          "label": "Frost or ice"
+        },
+        {
+          "value": 5,
+          "label": "Flooded"
+        }
+      ]
+    },
+    {
+      "name": "time",
+      "label": "Time of day",
+      "group": "Time & Junction",
+      "kind": "time",
+      "min": 0,
+      "max": 1439,
+      "step": 1,
+      "default": 886
+    },
+    {
+      "name": "day_of_week",
+      "label": "Day of week",
+      "group": "Time & Junction",
+      "kind": "select",
+      "default": 6,
+      "options": [
+        {
+          "value": 1,
+          "label": "Sunday"
+        },
+        {
+          "value": 2,
+          "label": "Monday"
+        },
+        {
+          "value": 3,
+          "label": "Tuesday"
+        },
+        {
+          "value": 4,
+          "label": "Wednesday"
+        },
+        {
+          "value": 5,
+          "label": "Thursday"
+        },
+        {
+          "value": 6,
+          "label": "Friday"
+        },
+        {
+          "value": 7,
+          "label": "Saturday"
+        }
+      ]
+    },
+    {
+      "name": "junction_detail",
+      "label": "Junction layout",
+      "group": "Time & Junction",
+      "kind": "select",
+      "default": 0,
+      "options": [
+        {
+          "value": 0,
+          "label": "Away from junction"
+        },
+        {
+          "value": 1,
+          "label": "Roundabout"
+        },
+        {
+          "value": 2,
+          "label": "Mini-roundabout"
+        },
+        {
+          "value": 3,
+          "label": "T or staggered junction"
+        },
+        {
+          "value": 5,
+          "label": "Slip road"
+        },
+        {
+          "value": 6,
+          "label": "Crossroads"
+        },
+        {
+          "value": 7,
+          "label": "More than four arms"
+        },
+        {
+          "value": 8,
+          "label": "Private drive or entrance"
+        },
+        {
+          "value": 9,
+          "label": "Other"
+        }
+      ]
+    },
+    {
+      "name": "junction_control",
+      "label": "Junction control",
+      "group": "Time & Junction",
+      "kind": "select",
+      "default": 4,
+      "options": [
+        {
+          "value": 0,
+          "label": "Not at junction"
+        },
+        {
+          "value": 1,
+          "label": "Authorised person"
+        },
+        {
+          "value": 2,
+          "label": "Traffic signals"
+        },
+        {
+          "value": 3,
+          "label": "Stop sign"
+        },
+        {
+          "value": 4,
+          "label": "Give way or uncontrolled"
+        }
+      ]
+    },
+    {
+      "name": "urban_or_rural_area",
+      "label": "Area type",
+      "group": "Vehicle / Context",
+      "kind": "select",
+      "default": 1,
+      "options": [
+        {
+          "value": 1,
+          "label": "Urban"
+        },
+        {
+          "value": 2,
+          "label": "Rural"
+        }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "code": 1,
+      "label": "Fatal"
+    },
+    {
+      "code": 2,
+      "label": "Serious"
+    },
+    {
+      "code": 3,
+      "label": "Slight"
+    }
+  ]
+}
