@@ -1,4 +1,4 @@
-"""Start CrashNet with uvicorn app:app --host 127.0.0.1 --port 8000."""
+﻿"""Start CrashNet with uvicorn app:app --host 127.0.0.1 --port 8000."""
 import logging
 from contextlib import asynccontextmanager
 import torch
@@ -24,7 +24,7 @@ async def lifespan(app):
         app.state.predictor = Predictor()
     except FileNotFoundError:
         logger.info("Training artifacts are missing. %s", app.state.training_message)
-    except (ValueError, RuntimeError, OSError, KeyError):
+    except Exception:
         logger.exception("Training artifacts could not be loaded.")
         app.state.training_message = "Artifacts could not be loaded. See the server log, retrain, and restart."
     yield
@@ -33,13 +33,13 @@ async def lifespan(app):
 app = FastAPI(title="CrashNet", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 templates = Jinja2Templates(directory=ROOT / "templates")
-templates.env.filters["count"] = lambda value: f"{value:,}"
-templates.env.filters["percent"] = lambda value: "—" if value is None else f"{value:.1%}"
+templates.env.filters["count"] = lambda value: "-" if value is None else f"{int(value):,}"
+templates.env.filters["percent"] = lambda value: "-" if value is None else f"{float(value):.1%}"
 
 
 class Scenario(BaseModel):
-    model: str = "improved"
-    values: dict[str, str]
+    model: str = "mlp"
+    values: dict[str, object]
 
 
 @app.get("/")
@@ -52,6 +52,7 @@ def index(request: Request):
 
 
 @app.get("/api/health")
+@app.get("/health")
 def health():
     engine = app.state.predictor
     return {"status": "ready" if engine else "training_required",
@@ -78,7 +79,7 @@ def metrics():
 def plot(filename: str):
     allowed = {f"{name}_confusion.png" for name in EVALUATION_NAMES} | {
         f"{name}_history.png" for name in MODEL_NAMES
-    } | {"model_comparison.png", "feature_importance.png"}
+    } | {"model_comparison.png", "feature_importance.png", "ablation_comparison.png"}
     path = ARTIFACTS / "plots" / filename
     if filename not in allowed or not path.is_file():
         raise HTTPException(404, "Plot unavailable.")
@@ -91,7 +92,12 @@ def predict(scenario: Scenario):
     if not engine:
         raise HTTPException(503, app.state.training_message)
     try:
-        return engine.predict(scenario.values, scenario.model)
+        values = {str(k): (v if isinstance(v, str) else str(v)) for k, v in scenario.values.items()}
+        return engine.predict(values, scenario.model)
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
+    except Exception as exc:
+        logger.exception("Prediction failed")
+        raise HTTPException(500, f"Prediction failed: {exc}") from exc
+
 

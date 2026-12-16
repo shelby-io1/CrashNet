@@ -1,0 +1,70 @@
+{
+  "project": "CrashNet",
+  "seed": 42,
+  "models": [
+    {
+      "name": "mlp",
+      "file": "mlp.pt",
+      "params": 58483,
+      "best_epoch": 42,
+      "best_val_macro_f1": 0.42047775873084164,
+      "task": "baseline"
+    },
+    {
+      "name": "tabnet",
+      "file": "tabnet.pt",
+      "params": 14146,
+      "best_epoch": 14,
+      "best_val_macro_f1": 0.2872011330578807,
+      "task": "baseline"
+    },
+    {
+      "name": "ft_transformer",
+      "file": "ft_transformer.pt",
+      "params": 13267,
+      "best_epoch": 16,
+      "best_val_macro_f1": 0.2991721013928564,
+      "task": "baseline"
+    },
+    {
+      "name": "cnn1d",
+      "file": "cnn1d.pt",
+      "params": 22451,
+      "best_epoch": 10,
+      "best_val_macro_f1": 0.31067020926175853,
+      "task": "baseline"
+    },
+    {
+      "name": "proposed",
+      "file": "proposed.pt",
+      "params": 303334,
+      "best_epoch": 38,
+      "best_val_macro_f1": 0.4383854246646397,
+      "task": "proposed"
+    },
+    {
+      "name": "ablation_no_attention",
+      "file": "ablation_no_attention.pt",
+      "params": 295795,
+      "best_epoch": 36,
+      "best_val_macro_f1": 0.43904248368700616,
+      "task": "ablation"
+    },
+    {
+      "name": "ablation_no_residual",
+      "file": "ablation_no_residual.pt",
+      "params": 191014,
+      "best_epoch": 12,
+      "best_val_macro_f1": 0.40485760181031677,
+      "task": "ablation"
+    },
+    {
+      "name": "ablation_plain_ce",
+      "file": "ablation_plain_ce.pt",
+      "params": 303334,
+      "best_epoch": 24,
+      "best_val_macro_f1": 0.4341564750353422,
+      "task": "ablation"
+    }
+  ]
+}

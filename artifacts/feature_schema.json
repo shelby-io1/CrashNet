@@ -5,7 +5,7 @@
       "label": "Time of day",
       "group": "Time & date",
       "kind": "time",
-      "default": "15:30"
+      "default": "Other"
     },
     {
       "name": "Day_of_week",
@@ -14,6 +14,10 @@
       "kind": "select",
       "default": "Friday",
       "options": [
+        {
+          "value": "Unknown",
+          "label": "Unknown"
+        },
         {
           "value": "Friday",
           "label": "Friday"
@@ -544,10 +548,6 @@
           "label": "Unknown"
         },
         {
-          "value": "X Shape",
-          "label": "X Shape"
-        },
-        {
           "value": "Y Shape",
           "label": "Y Shape"
         }
@@ -594,6 +594,10 @@
       "default": "Dry",
       "options": [
         {
+          "value": "Unknown",
+          "label": "Unknown"
+        },
+        {
           "value": "Dry",
           "label": "Dry"
         },
@@ -614,6 +618,10 @@
       "kind": "select",
       "default": "Daylight",
       "options": [
+        {
+          "value": "Unknown",
+          "label": "Unknown"
+        },
         {
           "value": "Darkness - lights lit",
           "label": "Darkness - lights lit"
@@ -642,10 +650,6 @@
         {
           "value": "Cloudy",
           "label": "Cloudy"
-        },
-        {
-          "value": "Fog or mist",
-          "label": "Fog or mist"
         },
         {
           "value": "Normal",
@@ -707,10 +711,6 @@
         {
           "value": "Overtaking",
           "label": "Overtaking"
-        },
-        {
-          "value": "Parked",
-          "label": "Parked"
         },
         {
           "value": "Reversing",

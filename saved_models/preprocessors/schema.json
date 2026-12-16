@@ -1,0 +1,762 @@
+{
+  "features": [
+    {
+      "name": "Time",
+      "label": "Time of day",
+      "group": "Time & date",
+      "kind": "time",
+      "default": "Other"
+    },
+    {
+      "name": "Day_of_week",
+      "label": "Day of week",
+      "group": "Time & date",
+      "kind": "select",
+      "default": "Friday",
+      "options": [
+        {
+          "value": "Unknown",
+          "label": "Unknown"
+        },
+        {
+          "value": "Friday",
+          "label": "Friday"
+        },
+        {
+          "value": "Monday",
+          "label": "Monday"
+        },
+        {
+          "value": "Saturday",
+          "label": "Saturday"
+        },
+        {
+          "value": "Sunday",
+          "label": "Sunday"
+        },
+        {
+          "value": "Thursday",
+          "label": "Thursday"
+        },
+        {
+          "value": "Tuesday",
+          "label": "Tuesday"
+        },
+        {
+          "value": "Wednesday",
+          "label": "Wednesday"
+        }
+      ]
+    },
+    {
+      "name": "Age_band_of_driver",
+      "label": "Driver age band",
+      "group": "Driver",
+      "kind": "select",
+      "default": "18-30",
+      "options": [
+        {
+          "value": "18-30",
+          "label": "18-30"
+        },
+        {
+          "value": "31-50",
+          "label": "31-50"
+        },
+        {
+          "value": "Over 51",
+          "label": "Over 51"
+        },
+        {
+          "value": "Under 18",
+          "label": "Under 18"
+        },
+        {
+          "value": "Unknown",
+          "label": "Unknown"
+        }
+      ]
+    },
+    {
+      "name": "Sex_of_driver",
+      "label": "Driver sex",
+      "group": "Driver",
+      "kind": "select",
+      "default": "Male",
+      "options": [
+        {
+          "value": "Female",
+          "label": "Female"
+        },
+        {
+          "value": "Male",
+          "label": "Male"
+        },
+        {
+          "value": "Unknown",
+          "label": "Unknown"
+        }
+      ]
+    },
+    {
+      "name": "Educational_level",
+      "label": "Driver education",
+      "group": "Driver",
+      "kind": "select",
+      "default": "Junior high school",
+      "options": [
+        {
+          "value": "Above high school",
+          "label": "Above high school"
+        },
+        {
+          "value": "Elementary school",
+          "label": "Elementary school"
+        },
+        {
+          "value": "High school",
+          "label": "High school"
+        },
+        {
+          "value": "Illiterate",
+          "label": "Illiterate"
+        },
+        {
+          "value": "Junior high school",
+          "label": "Junior high school"
+        },
+        {
+          "value": "Unknown",
+          "label": "Unknown"
+        },
+        {
+          "value": "Writing & reading",
+          "label": "Writing & reading"
+        }
+      ]
+    },
+    {
+      "name": "Vehicle_driver_relation",
+      "label": "Driver relationship to vehicle",
+      "group": "Driver",
+      "kind": "select",
+      "default": "Employee",
+      "options": [
+        {
+          "value": "Employee",
+          "label": "Employee"
+        },
+        {
+          "value": "Other",
+          "label": "Other"
+        },
+        {
+          "value": "Owner",
+          "label": "Owner"
+        },
+        {
+          "value": "Unknown",
+          "label": "Unknown"
+        }
+      ]
+    },
+    {
+      "name": "Driving_experience",
+      "label": "Driving experience",
+      "group": "Driver",
+      "kind": "select",
+      "default": "5-10yr",
+      "options": [
+        {
+          "value": "1-2yr",
+          "label": "1-2yr"
+        },
+        {
+          "value": "2-5yr",
+          "label": "2-5yr"
+        },
+        {
+          "value": "5-10yr",
+          "label": "5-10yr"
+        },
+        {
+          "value": "Above 10yr",
+          "label": "Above 10yr"
+        },
+        {
+          "value": "Below 1yr",
+          "label": "Below 1yr"
+        },
+        {
+          "value": "No Licence",
+          "label": "No Licence"
+        },
+        {
+          "value": "Unknown",
+          "label": "Unknown"
+        },
+        {
+          "value": "unknown",
+          "label": "unknown"
+        }
+      ]
+    },
+    {
+      "name": "Type_of_vehicle",
+      "label": "Vehicle type",
+      "group": "Vehicle",
+      "kind": "select",
+      "default": "Automobile",
+      "options": [
+        {
+          "value": "Automobile",
+          "label": "Automobile"
+        },
+        {
+          "value": "Bajaj",
+          "label": "Bajaj"
+        },
+        {
+          "value": "Bicycle",
+          "label": "Bicycle"
+        },
+        {
+          "value": "Long lorry",
+          "label": "Long lorry"
+        },
+        {
+          "value": "Lorry (11?40Q)",
+          "label": "Lorry (11?40Q)"
+        },
+        {
+          "value": "Lorry (41?100Q)",
+          "label": "Lorry (41?100Q)"
+        },
+        {
+          "value": "Motorcycle",
+          "label": "Motorcycle"
+        },
+        {
+          "value": "Other",
+          "label": "Other"
+        },
+        {
+          "value": "Pick up upto 10Q",
+          "label": "Pick up upto 10Q"
+        },
+        {
+          "value": "Public (12 seats)",
+          "label": "Public (12 seats)"
+        },
+        {
+          "value": "Public (13?45 seats)",
+          "label": "Public (13?45 seats)"
+        },
+        {
+          "value": "Public (> 45 seats)",
+          "label": "Public (> 45 seats)"
+        },
+        {
+          "value": "Ridden horse",
+          "label": "Ridden horse"
+        },
+        {
+          "value": "Special vehicle",
+          "label": "Special vehicle"
+        },
+        {
+          "value": "Stationwagen",
+          "label": "Stationwagen"
+        },
+        {
+          "value": "Taxi",
+          "label": "Taxi"
+        },
+        {
+          "value": "Turbo",
+          "label": "Turbo"
+        },
+        {
+          "value": "Unknown",
+          "label": "Unknown"
+        }
+      ]
+    },
+    {
+      "name": "Owner_of_vehicle",
+      "label": "Vehicle owner",
+      "group": "Vehicle",
+      "kind": "select",
+      "default": "Owner",
+      "options": [
+        {
+          "value": "Governmental",
+          "label": "Governmental"
+        },
+        {
+          "value": "Organization",
+          "label": "Organization"
+        },
+        {
+          "value": "Other",
+          "label": "Other"
+        },
+        {
+          "value": "Owner",
+          "label": "Owner"
+        },
+        {
+          "value": "Unknown",
+          "label": "Unknown"
+        }
+      ]
+    },
+    {
+      "name": "Service_year_of_vehicle",
+      "label": "Vehicle service years",
+      "group": "Vehicle",
+      "kind": "select",
+      "default": "Unknown",
+      "options": [
+        {
+          "value": "1-2yr",
+          "label": "1-2yr"
+        },
+        {
+          "value": "2-5yrs",
+          "label": "2-5yrs"
+        },
+        {
+          "value": "5-10yrs",
+          "label": "5-10yrs"
+        },
+        {
+          "value": "Above 10yr",
+          "label": "Above 10yr"
+        },
+        {
+          "value": "Below 1yr",
+          "label": "Below 1yr"
+        },
+        {
+          "value": "Unknown",
+          "label": "Unknown"
+        }
+      ]
+    },
+    {
+      "name": "Defect_of_vehicle",
+      "label": "Vehicle defect",
+      "group": "Vehicle",
+      "kind": "select",
+      "default": "No defect",
+      "options": [
+        {
+          "value": "5",
+          "label": "5"
+        },
+        {
+          "value": "7",
+          "label": "7"
+        },
+        {
+          "value": "No defect",
+          "label": "No defect"
+        },
+        {
+          "value": "Unknown",
+          "label": "Unknown"
+        }
+      ]
+    },
+    {
+      "name": "Area_accident_occured",
+      "label": "Area type",
+      "group": "Road & Environment",
+      "kind": "select",
+      "default": "Other",
+      "options": [
+        {
+          "value": "Church areas",
+          "label": "Church areas"
+        },
+        {
+          "value": "Hospital areas",
+          "label": "Hospital areas"
+        },
+        {
+          "value": "Industrial areas",
+          "label": "Industrial areas"
+        },
+        {
+          "value": "Market areas",
+          "label": "Market areas"
+        },
+        {
+          "value": "Office areas",
+          "label": "Office areas"
+        },
+        {
+          "value": "Other",
+          "label": "Other"
+        },
+        {
+          "value": "Outside rural areas",
+          "label": "Outside rural areas"
+        },
+        {
+          "value": "Recreational areas",
+          "label": "Recreational areas"
+        },
+        {
+          "value": "Residential areas",
+          "label": "Residential areas"
+        },
+        {
+          "value": "Rural village areas",
+          "label": "Rural village areas"
+        },
+        {
+          "value": "Rural village areasOffice areas",
+          "label": "Rural village areasOffice areas"
+        },
+        {
+          "value": "School areas",
+          "label": "School areas"
+        },
+        {
+          "value": "Unknown",
+          "label": "Unknown"
+        }
+      ]
+    },
+    {
+      "name": "Lanes_or_Medians",
+      "label": "Lanes or median",
+      "group": "Road & Environment",
+      "kind": "select",
+      "default": "Two-way (divided with broken lines road marking)",
+      "options": [
+        {
+          "value": "Double carriageway (median)",
+          "label": "Double carriageway (median)"
+        },
+        {
+          "value": "One way",
+          "label": "One way"
+        },
+        {
+          "value": "Two-way (divided with broken lines road marking)",
+          "label": "Two-way (divided with broken lines road marking)"
+        },
+        {
+          "value": "Two-way (divided with solid lines road marking)",
+          "label": "Two-way (divided with solid lines road marking)"
+        },
+        {
+          "value": "Undivided Two way",
+          "label": "Undivided Two way"
+        },
+        {
+          "value": "Unknown",
+          "label": "Unknown"
+        },
+        {
+          "value": "other",
+          "label": "other"
+        }
+      ]
+    },
+    {
+      "name": "Road_allignment",
+      "label": "Road alignment",
+      "group": "Road & Environment",
+      "kind": "select",
+      "default": "Tangent road with flat terrain",
+      "options": [
+        {
+          "value": "Escarpments",
+          "label": "Escarpments"
+        },
+        {
+          "value": "Gentle horizontal curve",
+          "label": "Gentle horizontal curve"
+        },
+        {
+          "value": "Sharp reverse curve",
+          "label": "Sharp reverse curve"
+        },
+        {
+          "value": "Steep grade downward with mountainous terrain",
+          "label": "Steep grade downward with mountainous terrain"
+        },
+        {
+          "value": "Steep grade upward with mountainous terrain",
+          "label": "Steep grade upward with mountainous terrain"
+        },
+        {
+          "value": "Tangent road with flat terrain",
+          "label": "Tangent road with flat terrain"
+        },
+        {
+          "value": "Tangent road with mild grade and flat terrain",
+          "label": "Tangent road with mild grade and flat terrain"
+        },
+        {
+          "value": "Tangent road with mountainous terrain and",
+          "label": "Tangent road with mountainous terrain and"
+        },
+        {
+          "value": "Tangent road with rolling terrain",
+          "label": "Tangent road with rolling terrain"
+        },
+        {
+          "value": "Unknown",
+          "label": "Unknown"
+        }
+      ]
+    },
+    {
+      "name": "Types_of_Junction",
+      "label": "Junction type",
+      "group": "Road & Environment",
+      "kind": "select",
+      "default": "Y Shape",
+      "options": [
+        {
+          "value": "Crossing",
+          "label": "Crossing"
+        },
+        {
+          "value": "No junction",
+          "label": "No junction"
+        },
+        {
+          "value": "O Shape",
+          "label": "O Shape"
+        },
+        {
+          "value": "Other",
+          "label": "Other"
+        },
+        {
+          "value": "T Shape",
+          "label": "T Shape"
+        },
+        {
+          "value": "Unknown",
+          "label": "Unknown"
+        },
+        {
+          "value": "Y Shape",
+          "label": "Y Shape"
+        }
+      ]
+    },
+    {
+      "name": "Road_surface_type",
+      "label": "Road surface type",
+      "group": "Road & Environment",
+      "kind": "select",
+      "default": "Asphalt roads",
+      "options": [
+        {
+          "value": "Asphalt roads",
+          "label": "Asphalt roads"
+        },
+        {
+          "value": "Asphalt roads with some distress",
+          "label": "Asphalt roads with some distress"
+        },
+        {
+          "value": "Earth roads",
+          "label": "Earth roads"
+        },
+        {
+          "value": "Gravel roads",
+          "label": "Gravel roads"
+        },
+        {
+          "value": "Other",
+          "label": "Other"
+        },
+        {
+          "value": "Unknown",
+          "label": "Unknown"
+        }
+      ]
+    },
+    {
+      "name": "Road_surface_conditions",
+      "label": "Road surface condition",
+      "group": "Road & Environment",
+      "kind": "select",
+      "default": "Dry",
+      "options": [
+        {
+          "value": "Unknown",
+          "label": "Unknown"
+        },
+        {
+          "value": "Dry",
+          "label": "Dry"
+        },
+        {
+          "value": "Snow",
+          "label": "Snow"
+        },
+        {
+          "value": "Wet or damp",
+          "label": "Wet or damp"
+        }
+      ]
+    },
+    {
+      "name": "Light_conditions",
+      "label": "Lighting",
+      "group": "Road & Environment",
+      "kind": "select",
+      "default": "Daylight",
+      "options": [
+        {
+          "value": "Unknown",
+          "label": "Unknown"
+        },
+        {
+          "value": "Darkness - lights lit",
+          "label": "Darkness - lights lit"
+        },
+        {
+          "value": "Darkness - lights unlit",
+          "label": "Darkness - lights unlit"
+        },
+        {
+          "value": "Darkness - no lighting",
+          "label": "Darkness - no lighting"
+        },
+        {
+          "value": "Daylight",
+          "label": "Daylight"
+        }
+      ]
+    },
+    {
+      "name": "Weather_conditions",
+      "label": "Weather",
+      "group": "Road & Environment",
+      "kind": "select",
+      "default": "Normal",
+      "options": [
+        {
+          "value": "Cloudy",
+          "label": "Cloudy"
+        },
+        {
+          "value": "Normal",
+          "label": "Normal"
+        },
+        {
+          "value": "Other",
+          "label": "Other"
+        },
+        {
+          "value": "Raining",
+          "label": "Raining"
+        },
+        {
+          "value": "Raining and Windy",
+          "label": "Raining and Windy"
+        },
+        {
+          "value": "Snow",
+          "label": "Snow"
+        },
+        {
+          "value": "Unknown",
+          "label": "Unknown"
+        },
+        {
+          "value": "Windy",
+          "label": "Windy"
+        }
+      ]
+    },
+    {
+      "name": "Vehicle_movement",
+      "label": "Vehicle movement",
+      "group": "Vehicle",
+      "kind": "select",
+      "default": "Going straight",
+      "options": [
+        {
+          "value": "Entering a junction",
+          "label": "Entering a junction"
+        },
+        {
+          "value": "Getting off",
+          "label": "Getting off"
+        },
+        {
+          "value": "Going straight",
+          "label": "Going straight"
+        },
+        {
+          "value": "Moving Backward",
+          "label": "Moving Backward"
+        },
+        {
+          "value": "Other",
+          "label": "Other"
+        },
+        {
+          "value": "Overtaking",
+          "label": "Overtaking"
+        },
+        {
+          "value": "Reversing",
+          "label": "Reversing"
+        },
+        {
+          "value": "Stopping",
+          "label": "Stopping"
+        },
+        {
+          "value": "Turnover",
+          "label": "Turnover"
+        },
+        {
+          "value": "U-Turn",
+          "label": "U-Turn"
+        },
+        {
+          "value": "Unknown",
+          "label": "Unknown"
+        },
+        {
+          "value": "Waiting to go",
+          "label": "Waiting to go"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    "Time & date",
+    "Driver",
+    "Vehicle",
+    "Road & Environment"
+  ],
+  "classes": [
+    {
+      "code": 0,
+      "label": "Fatal injury"
+    },
+    {
+      "code": 1,
+      "label": "Serious Injury"
+    },
+    {
+      "code": 2,
+      "label": "Slight Injury"
+    }
+  ]
+}

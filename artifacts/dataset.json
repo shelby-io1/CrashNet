@@ -3,6 +3,7 @@
   "target": "Accident_severity",
   "source_rows": 12316,
   "modeled_rows": 12316,
+  "seed": 42,
   "class_distribution": {
     "Fatal injury": 158,
     "Serious Injury": 1743,
@@ -22,7 +23,6 @@
     "Number_of_vehicles_involved"
   ],
   "other_excluded_columns": [],
-  "seed": 42,
   "splits": {
     "train": {
       "rows": 8621,
@@ -48,5 +48,13 @@
         "Slight Injury": 1563
       }
     }
-  }
+  },
+  "feature_count": 20,
+  "engineered_features": [
+    "time_sin",
+    "time_cos",
+    "is_weekend",
+    "is_night",
+    "is_rush_hour"
+  ]
 }
