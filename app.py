@@ -1,17 +1,15 @@
 """Start CrashNet with uvicorn app:app --host 127.0.0.1 --port 8000."""
 import logging
 from contextlib import asynccontextmanager
-from typing import Literal
-
 import torch
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from pydantic import BaseModel, StrictFloat, StrictInt
+from pydantic import BaseModel
 
 from src.inference import Predictor
-from src.models import ANN, EVALUATION_NAMES
+from src.models import EVALUATION_NAMES, MODEL_DESCRIPTIONS, MODEL_NAMES
 from src.preprocess import ARTIFACTS, ROOT
 
 logger = logging.getLogger(__name__)
@@ -40,14 +38,15 @@ templates.env.filters["percent"] = lambda value: "—" if value is None else f"{
 
 
 class Scenario(BaseModel):
-    model: Literal["all", "tuned", "baseline", "forest", "logistic", "naive_bayes"] = "tuned"
-    values: dict[str, StrictFloat | StrictInt]
+    model: str = "improved"
+    values: dict[str, str]
 
 
 @app.get("/")
 def index(request: Request):
     engine = app.state.predictor
-    data = {"engine": engine, "evaluation_names": EVALUATION_NAMES, "architectures": ANN,
+    data = {"engine": engine, "evaluation_names": EVALUATION_NAMES, "architectures": MODEL_NAMES,
+            "model_descriptions": MODEL_DESCRIPTIONS,
             "training_message": app.state.training_message}
     return templates.TemplateResponse(request=request, name="index.html", context=data)
 
@@ -78,12 +77,12 @@ def metrics():
 @app.get("/plots/{filename}")
 def plot(filename: str):
     allowed = {f"{name}_confusion.png" for name in EVALUATION_NAMES} | {
-        f"{name}_history.png" for name in ANN
+        f"{name}_history.png" for name in MODEL_NAMES
     } | {"model_comparison.png", "feature_importance.png"}
     path = ARTIFACTS / "plots" / filename
     if filename not in allowed or not path.is_file():
         raise HTTPException(404, "Plot unavailable.")
-    return FileResponse(path, media_type="image/png")
+    return FileResponse(path, media_type="image/png", headers={"Cache-Control": "no-store"})
 
 
 @app.post("/api/predict")

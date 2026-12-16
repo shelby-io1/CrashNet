@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CrashNet | Road Accident Severity</title>
-  <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}">
-  <script src="{{ url_for('static', path='/app.js') }}" defer></script>
+  <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}?v=4">
+  <script src="{{ url_for('static', path='/app.js') }}?v=2" defer></script>
 </head>
 <body>
   <header class="top">
     <div class="wrap top-inner">
       <a class="brand" href="#predictor">
         <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span><strong>CrashNet</strong><small>UK STATS19 Road Accident Severity Prediction • ANN Research &amp; Local Inference Engine</small></span>
+        <span><strong>CrashNet</strong><small>RTA Dataset Accident Severity • ANN Lab</small></span>
       </a>
-      <div class="connection"><span class="status-dot" aria-hidden="true"></span><span>127.0.0.1:8000</span><b>{{ engine.models|length if engine else 0 }} models loaded</b></div>
+      <div class="connection"><span class="status-dot" aria-hidden="true"></span><span>{{ request.url.netloc }}</span><b>{{ engine.models|length if engine else 0 }} models loaded</b></div>
     </div>
     <nav class="wrap nav" aria-label="CrashNet sections">
       <a href="#predictor" aria-current="page">Live Predictor</a>
@@ -56,7 +56,7 @@
               </div>
             </div>
             <div id="fields" class="fields">
-              {% for group in ["Road & Speed", "Weather & Lighting", "Time & Junction", "Vehicle / Context"] %}
+              {% for group in engine.schema.groups %}
                 {% set fields = engine.schema.features | selectattr('group', 'equalto', group) | list %}
                 {% if fields %}
                 <fieldset>
@@ -92,7 +92,7 @@
               <label class="model-field" for="model">Prediction model
                 <select id="model" name="model" form="scenario">
                   {% for name, label in engine.model_names.items() %}
-                    <option value="{{ name }}">{{ label }}</option>
+                    <option value="{{ name }}" {% if name == "improved" %}selected{% endif %}>{{ label }}</option>
                   {% endfor %}
                 </select>
               </label>
@@ -108,7 +108,7 @@
               <summary>Scenario input summary</summary>
               <dl id="scenario-values"></dl>
             </details>
-            <p class="output-note">Scores estimate severity given a reported collision. Class weighting can affect probability calibration.</p>
+            <p class="output-note">Predictions use driver, vehicle, time, road, and environment fields. Casualty outcomes and post-crash details are excluded.</p>
           </div>
         </aside>
       </div>
@@ -125,41 +125,37 @@
       <div class="panel">
         <header class="panel-header"><h2>Test-set comparison</h2><span class="panel-meta">{{ engine.dataset.splits.test.rows|count }} collisions</span></header>
         <div class="table-wrap"><table>
-          <thead><tr><th scope="col">Model</th><th>Accuracy</th><th>Macro F1</th><th>Weighted F1</th><th>Serious precision</th><th>Serious recall</th><th>Fatal precision</th><th>Fatal recall</th><th>ROC-AUC OvR</th></tr></thead>
+          <thead><tr><th scope="col">Model</th><th>Accuracy</th><th>Macro F1</th><th>Weighted F1</th>{% for class in engine.schema.classes %}<th>{{ class.label }} recall</th>{% endfor %}<th>ROC-AUC OvR</th></tr></thead>
           <tbody>
             {% for name, metrics in engine.metrics.models.items() %}
             <tr><th scope="row">{{ evaluation_names[name] }}</th>
               <td>{{ metrics.accuracy|percent }}</td><td>{{ metrics.macro_f1|percent }}</td>
-              <td>{{ metrics.weighted_f1|percent }}</td><td>{{ metrics.per_class.Serious.precision|percent }}</td>
-              <td>{{ metrics.per_class.Serious.recall|percent }}</td><td>{{ metrics.per_class.Fatal.precision|percent }}</td>
-              <td>{{ metrics.per_class.Fatal.recall|percent }}</td><td>{{ metrics.roc_auc_ovr|percent }}</td>
+              <td>{{ metrics.weighted_f1|percent }}</td>{% for class in engine.schema.classes %}<td>{{ metrics.per_class[class.label].recall|percent }}</td>{% endfor %}<td>{{ metrics.roc_auc_ovr|percent }}</td>
             </tr>
             {% endfor %}
           </tbody>
         </table></div>
       </div>
-      <div class="chart-grid">
+      <div class="chart-grid benchmark-charts">
         <article class="panel chart">
           <header class="panel-header"><h2>Confusion matrix</h2>
             <select id="matrix-model" aria-label="Confusion matrix model">
-              {% for name, label in evaluation_names.items() if name in engine.metrics.models %}<option value="{{ name }}">{{ label }}</option>{% endfor %}
+              {% for name, label in evaluation_names.items() if name in engine.metrics.models %}<option value="{{ name }}" {% if name == "improved" %}selected{% endif %}>{{ label }}</option>{% endfor %}
             </select>
           </header>
-          <img id="matrix-img" src="/plots/tuned_confusion.png" alt="Tuned ANN confusion matrix with counts and row percentages" loading="lazy">
+          <img id="matrix-img" src="/plots/improved_confusion.png" alt="Improved MLP confusion matrix with counts and row percentages" loading="lazy">
         </article>
         <article class="panel chart">
-          <header class="panel-header"><h2>Feature importance</h2><span class="panel-meta">Tuned ANN</span></header>
-          <img src="/plots/feature_importance.png" alt="Tuned ANN permutation importance ranked by drop in macro F1" loading="lazy">
-          <p>Five permutations per feature on {{ engine.metrics.feature_importance.sample_rows|count }} stratified test collisions. Error bars show one standard deviation.</p>
+          <header class="panel-header"><h2>Feature importance</h2><span class="panel-meta">Improved MLP</span></header>
+          <img src="/plots/feature_importance.png" alt="Improved MLP permutation importance ranked by test Macro F1 drop" loading="lazy">
+          <p>One feature shuffle on {{ engine.metrics.feature_importance.sample_rows|count }} held-out test rows.</p>
         </article>
         <article class="panel chart">
           <header class="panel-header"><h2>Training curves</h2>
-            <select id="curve-model" aria-label="Training curves model">
-              <option value="tuned">CrashNet Tuned ANN</option><option value="baseline">CrashNet Baseline ANN</option>
-            </select>
+            <select id="curve-model" aria-label="Training curves model">{% for name, label in evaluation_names.items() if name in engine.metrics.models %}<option value="{{ name }}" {% if name == "improved" %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
           </header>
-          <img id="curve-img" src="/plots/tuned_history.png" alt="Tuned ANN training and validation loss, macro F1 and accuracy" loading="lazy">
-          <p>The dotted marker identifies the restored checkpoint.</p>
+          <img id="curve-img" src="/plots/improved_history.png" alt="Improved MLP validation loss and Macro F1 curves" loading="lazy">
+          <p>The dotted marker identifies the validation-selected checkpoint.</p>
         </article>
         <article class="panel chart">
           <header class="panel-header"><h2>Model comparison</h2></header>
@@ -168,11 +164,8 @@
       </div>
       <article class="panel prose">
         <h2>Evaluation methodology</h2>
-        <p>Both ANNs use inverse-frequency class weights derived from the training split. The forest uses balanced class weights per bootstrap sample. Macro F1 gives Fatal, Serious, and Slight equal weight. The test split is held out from preprocessing and checkpoint selection.</p>
-        {% if 'logistic' in engine.model_names %}
-        <p>Logistic Regression uses balanced class weights. Gaussian Naïve Bayes uses the observed class proportions from training. Always Slight predicts the most common severity for every collision.</p>
-        {% endif %}
-        <p>An explicit input allowlist excludes identifiers, casualties, police attendance, the number of vehicles involved, and other post-collision fields. The tuned architecture is a regularized design with validation-based checkpoint selection.</p>
+        <p>All four comparison systems are neural networks: MLP, TabNet, FT-Transformer, and 1D CNN. Improved MLP uses more capacity and tuned regularization, with its checkpoint selected on validation Macro F1. All systems use class-weighted loss; the test split is held out for final evaluation.</p>
+        <p>Casualty severity, casualty count, casualty descriptors, collision type, stated cause, and vehicle count are excluded because they are outcomes or recorded after the crash. The split is stratified with seed {{ engine.dataset.seed }}.</p>
       </article>
       {% endif %}
     </section>
@@ -181,7 +174,7 @@
       <div class="heading"><div>
         <p class="kicker">DATA PROVENANCE &amp; MODEL DESIGN</p>
         <h1>Dataset &amp; Pipeline Insights</h1>
-        <p class="subtitle">Inspect the records, feature selection, and ANN architecture.</p>
+        <p class="subtitle">Inspect RTA records, feature selection, and neural-network designs.</p>
       </div></div>
       {% if engine %}
       {% set dataset = engine.dataset %}
@@ -194,14 +187,14 @@
       <div class="chart-grid">
         <article class="panel prose">
           <h2>Source class distribution</h2>
-          {% for label in engine.classes|reverse %}
-            {% set n = dataset.source_class_distribution[label] %}
-            <div class="distribution {{ label|lower }}">
+          {% for class in engine.schema.classes %}
+            {% set label = class.label %}{% set n = dataset.class_distribution[label] %}
+            <div class="distribution {{ label|lower|replace(' ', '-') }}">
               <span>{{ label }}</span><b>{{ n|count }} · {{ (n / dataset.source_rows)|percent }}</b>
               <progress value="{{ n }}" max="{{ dataset.source_rows }}" aria-label="{{ label }} share"></progress>
             </div>
           {% endfor %}
-          <p>Target <code>{{ dataset.target }}</code>. {{ dataset.exact_duplicates_removed|count }} exact duplicate rows removed. {% if dataset.sampling_cap_applied %}Applied the 120,000-row stratified cap.{% else %}All eligible rows used.{% endif %}</p>
+          <p>Target <code>{{ dataset.target }}</code>. All {{ dataset.modeled_rows|count }} usable rows were used.</p>
         </article>
         <article class="panel prose">
           <h2>Train, validation &amp; test</h2>
@@ -210,56 +203,38 @@
             <div><span>{{ name|capitalize }}</span><b>{{ split.rows|count }}</b></div>
             {% endfor %}
           </div>
-          <p>Stratified by severity with seed {{ dataset.seed }}. Time of day and day of week use sine and cosine pairs when available. The training split fits imputation, one-hot encoding, and standardization.</p>
+          <p>Stratified by severity with seed {{ dataset.seed }}. Categorical vocabularies are fitted on training data only; time is encoded cyclically.</p>
         </article>
         <article class="panel prose">
-          <h2>Pre-crash &amp; scene inputs</h2>
+          <h2>Driver, vehicle &amp; scene inputs</h2>
           <ul class="tags">{% for field in engine.schema.features %}<li>{{ field.label }}</li>{% endfor %}</ul>
           <p>Recorded road, environment, time and context values define each scenario.</p>
         </article>
         <article class="panel prose">
           <h2>Excluded outcome fields</h2>
           <ul class="tags exclusions">{% for column in dataset.excluded_outcome_features %}<li>{{ column|replace('_', ' ') }}</li>{% endfor %}</ul>
-          <p>Identifiers and location proxies are outside the feature allowlist. {{ dataset.unusable_collision_ids|count }} rows have missing or rounded collision IDs and are ineligible for related-table joins.</p>
+          <p>Severity-related casualty fields, collision outcome fields, and post-crash counts are excluded from the predictor inputs.</p>
         </article>
       </div>
       <article class="panel prose">
-        <h2>ANN architecture</h2>
+        <h2>Neural network models</h2>
         <div class="architecture">
-          {% for name, config in architectures.items() %}
+          {% for name, label in architectures.items() %}
           <div>
-            <h3>{{ evaluation_names[name] }}</h3>
-            <div class="layers">
-              <span>Inputs</span>{% for width in config.widths %}<i>→</i><span>{{ width }}</span>{% endfor %}<i>→</i><span>3 classes</span>
-            </div>
-            <p>Linear, BatchNorm, {{ config.activation }}, and dropout in each hidden block. Dropout {{ config.dropouts|join(' / ') }}.{% if name == "tuned" %} AdamW with cosine decay. Selection by validation Macro F1.{% else %} Adam with selection by validation loss.{% endif %}</p>
+            <h3>{{ label }}</h3>
+            <p>{{ model_descriptions[name] }}</p>
           </div>
           {% endfor %}
         </div>
       </article>
       <article class="panel prose sources">
-        <h2>CSV inspection</h2>
-        {% for source in dataset.files %}
-        <details>
-          <summary>{{ source.file }} · {{ source.rows|count }} rows · {{ source.columns|length }} columns</summary>
-          <div class="table-wrap"><table>
-            <thead><tr><th scope="col">Original CSV column</th><th scope="col">Missing or unknown codes</th></tr></thead>
-            <tbody>
-              {% for column in source.columns %}
-              <tr><th scope="row">{{ column }}</th><td>
-                {% for code, n in source.missing_or_unknown[column].items() %}{{ code }} ({{ n|count }}){% if not loop.last %}, {% endif %}{% else %}—{% endfor %}
-              </td></tr>
-              {% endfor %}
-            </tbody>
-          </table></div>
-        </details>
-        {% endfor %}
-        <p><a href="https://www.gov.uk/government/statistical-data-sets/road-safety-open-data">DfT road safety open data and data guide ↗</a></p>
+        <h2>Input and leakage policy</h2>
+        <p>Target: <code>{{ dataset.target }}</code>. Excluded outcome/post-crash fields: {{ dataset.excluded_outcome_features|join(', ') }}.</p>
       </article>
       {% endif %}
     </section>
 
-    <footer><span>CrashNet</span><span>STATS19 research prototype · local inference</span></footer>
+    <footer><span>CrashNet</span><span>RTA ANN lab · local inference</span></footer>
   </main>
   {% if engine %}
   <script type="application/json" id="schema">{{ {"features": engine.schema.features, "presets": engine.presets, "classes": engine.schema.classes}|tojson }}</script>

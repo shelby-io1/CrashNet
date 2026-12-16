@@ -1,231 +1,52 @@
 {
-  "files": [
-    {
-      "file": "Road Safety Data - Accidents 2019.csv",
-      "rows": 117536,
-      "columns": [
-        "Accident_Index",
-        "Location_Easting_OSGR",
-        "Location_Northing_OSGR",
-        "Longitude",
-        "Latitude",
-        "Police_Force",
-        "Accident_Severity",
-        "Number_of_Vehicles",
-        "Number_of_Casualties",
-        "Date",
-        "Day_of_Week",
-        "Time",
-        "Local_Authority_(District)",
-        "Local_Authority_(Highway)",
-        "1st_Road_Class",
-        "1st_Road_Number",
-        "Road_Type",
-        "Speed_limit",
-        "Junction_Detail",
-        "Junction_Control",
-        "2nd_Road_Class",
-        "2nd_Road_Number",
-        "Pedestrian_Crossing-Human_Control",
-        "Pedestrian_Crossing-Physical_Facilities",
-        "Light_Conditions",
-        "Weather_Conditions",
-        "Road_Surface_Conditions",
-        "Special_Conditions_at_Site",
-        "Carriageway_Hazards",
-        "Urban_or_Rural_Area",
-        "Did_Police_Officer_Attend_Scene_of_Accident",
-        "LSOA_of_Accident_Location"
-      ],
-      "normalized_columns": [
-        "accident_index",
-        "location_easting_osgr",
-        "location_northing_osgr",
-        "longitude",
-        "latitude",
-        "police_force",
-        "accident_severity",
-        "number_of_vehicles",
-        "number_of_casualties",
-        "date",
-        "day_of_week",
-        "time",
-        "local_authority_district",
-        "local_authority_highway",
-        "1st_road_class",
-        "1st_road_number",
-        "road_type",
-        "speed_limit",
-        "junction_detail",
-        "junction_control",
-        "2nd_road_class",
-        "2nd_road_number",
-        "pedestrian_crossing_human_control",
-        "pedestrian_crossing_physical_facilities",
-        "light_conditions",
-        "weather_conditions",
-        "road_surface_conditions",
-        "special_conditions_at_site",
-        "carriageway_hazards",
-        "urban_or_rural_area",
-        "did_police_officer_attend_scene_of_accident",
-        "lsoa_of_accident_location"
-      ],
-      "missing_or_unknown": {
-        "Accident_Index": {},
-        "Location_Easting_OSGR": {
-          "(blank)": 28
-        },
-        "Location_Northing_OSGR": {
-          "(blank)": 28
-        },
-        "Longitude": {
-          "(blank)": 28
-        },
-        "Latitude": {
-          "(blank)": 28
-        },
-        "Police_Force": {},
-        "Accident_Severity": {},
-        "Number_of_Vehicles": {},
-        "Number_of_Casualties": {},
-        "Date": {},
-        "Day_of_Week": {},
-        "Time": {
-          "(blank)": 63
-        },
-        "Local_Authority_(District)": {},
-        "Local_Authority_(Highway)": {},
-        "1st_Road_Class": {},
-        "1st_Road_Number": {},
-        "Road_Type": {
-          "9": 2143
-        },
-        "Speed_limit": {
-          "-1": 80
-        },
-        "Junction_Detail": {
-          "-1": 1397
-        },
-        "Junction_Control": {
-          "-1": 52376
-        },
-        "2nd_Road_Class": {
-          "-1": 49106
-        },
-        "2nd_Road_Number": {
-          "-1": 127
-        },
-        "Pedestrian_Crossing-Human_Control": {
-          "-1": 3631
-        },
-        "Pedestrian_Crossing-Physical_Facilities": {
-          "-1": 3242
-        },
-        "Light_Conditions": {
-          "7": 2634,
-          "-1": 1
-        },
-        "Weather_Conditions": {
-          "9": 3436
-        },
-        "Road_Surface_Conditions": {
-          "-1": 1349
-        },
-        "Special_Conditions_at_Site": {
-          "-1": 1819
-        },
-        "Carriageway_Hazards": {
-          "-1": 1556
-        },
-        "Urban_or_Rural_Area": {
-          "3": 28
-        },
-        "Did_Police_Officer_Attend_Scene_of_Accident": {},
-        "LSOA_of_Accident_Location": {
-          "(blank)": 5714
-        }
-      },
-      "target": "accident_severity",
-      "target_counts_by_source_value": {
-        "3": 92456,
-        "2": 23422,
-        "1": 1658
-      }
-    }
-  ],
-  "target": "accident_severity",
-  "source_rows": 117536,
-  "source_class_distribution": {
-    "Fatal": 1658,
-    "Serious": 23422,
-    "Slight": 92456
+  "file": "RTA Dataset.csv",
+  "target": "Accident_severity",
+  "source_rows": 12316,
+  "modeled_rows": 12316,
+  "class_distribution": {
+    "Fatal injury": 158,
+    "Serious Injury": 1743,
+    "Slight Injury": 10415
   },
-  "eligible_rows": 117535,
-  "eligible_class_distribution": {
-    "Fatal": 1658,
-    "Serious": 23421,
-    "Slight": 92456
-  },
-  "exact_duplicates_removed": 1,
-  "invalid_targets_removed": 0,
-  "unusable_collision_ids": 103594,
-  "related_table_join": {},
   "excluded_outcome_features": [
-    "number_of_vehicles",
-    "number_of_casualties",
-    "carriageway_hazards",
-    "did_police_officer_attend_scene_of_accident"
+    "Casualty_severity",
+    "Number_of_casualties",
+    "Casualty_class",
+    "Sex_of_casualty",
+    "Age_band_of_casualty",
+    "Work_of_casuality",
+    "Fitness_of_casuality",
+    "Pedestrian_movement",
+    "Type_of_collision",
+    "Cause_of_accident",
+    "Number_of_vehicles_involved"
   ],
-  "other_excluded_columns": [
-    "accident_index",
-    "location_easting_osgr",
-    "location_northing_osgr",
-    "longitude",
-    "latitude",
-    "police_force",
-    "date",
-    "local_authority_district",
-    "local_authority_highway",
-    "1st_road_number",
-    "2nd_road_class",
-    "2nd_road_number",
-    "pedestrian_crossing_human_control",
-    "pedestrian_crossing_physical_facilities",
-    "special_conditions_at_site",
-    "lsoa_of_accident_location"
-  ],
-  "modeled_rows": 117535,
-  "sampling_cap_applied": false,
+  "other_excluded_columns": [],
   "seed": 42,
   "splits": {
     "train": {
-      "rows": 82274,
+      "rows": 8621,
       "class_distribution": {
-        "Fatal": 1160,
-        "Serious": 16395,
-        "Slight": 64719
+        "Fatal injury": 111,
+        "Serious Injury": 1220,
+        "Slight Injury": 7290
       }
     },
     "validation": {
-      "rows": 17630,
+      "rows": 1847,
       "class_distribution": {
-        "Fatal": 249,
-        "Serious": 3513,
-        "Slight": 13868
+        "Fatal injury": 24,
+        "Serious Injury": 261,
+        "Slight Injury": 1562
       }
     },
     "test": {
-      "rows": 17631,
+      "rows": 1848,
       "class_distribution": {
-        "Fatal": 249,
-        "Serious": 3513,
-        "Slight": 13869
+        "Fatal injury": 23,
+        "Serious Injury": 262,
+        "Slight Injury": 1563
       }
     }
-  },
-  "cycle_features": [
-    "time",
-    "day_of_week"
-  ]
+  }
 }

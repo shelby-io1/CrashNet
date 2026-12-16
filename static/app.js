@@ -18,7 +18,7 @@ showPage();
 function connectChart(select, image, suffix, description) {
   if (!select) return;
   select.addEventListener("change", () => {
-    image.src = ["/plots/", select.value, "_", suffix, ".png"].join("");
+    image.src = ["/plots/", select.value, "_", suffix, ".png?v=", Date.now()].join("");
     image.alt = [select.selectedOptions[0].textContent, description].join(" ");
   });
 }
@@ -57,10 +57,7 @@ if ($("#schema")) {
 
   function readField(field) {
     const value = form.elements[field.name].value;
-    if (field.kind === "time") {
-      const [hour, minute] = value.split(":").map(Number);
-      return hour * 60 + minute;
-    }
+    if (field.kind === "time") return value;
     return field.allowed_values ? field.allowed_values[Number(value)] : Number(value);
   }
 
@@ -82,7 +79,7 @@ if ($("#schema")) {
     for (const field of schema.features) {
       const value = values[field.name] ?? field.default;
       const control = form.elements[field.name];
-      if (field.kind === "time") control.value = timeString(value);
+      if (field.kind === "time") control.value = typeof value === "string" ? value : timeString(value);
       else if (field.allowed_values) control.value = field.allowed_values.indexOf(value);
       else control.value = value;
     }
@@ -91,7 +88,7 @@ if ($("#schema")) {
   }
 
   function predictionCard(prediction) {
-    const severity = prediction.severity.toLowerCase();
+    const severity = prediction.severity.toLowerCase().replace(/\s+/g, "-");
     const article = element("article", "prediction");
     article.append(element("h3", "prediction-model", prediction.model_name));
 
@@ -128,7 +125,7 @@ if ($("#schema")) {
       }
       drivers.append(list, element("p", "", "Change in combined Serious and Fatal score when each input is compared with Urban Daylight Minor."));
     } else {
-      drivers.append(element("p", "", "No changed input raised the combined Serious and Fatal score by at least 0.5 points versus the corresponding Urban Daylight Minor input."));
+      drivers.append(element("p", "", "This architecture does not provide per-feature risk drivers; use the class probabilities and benchmark metrics to interpret its prediction."));
     }
     article.append(drivers);
     return article;
