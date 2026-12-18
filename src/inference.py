@@ -33,6 +33,10 @@ class _BasePredictor:
         self.model_names = {name: label for name, label in names.items()
                             if name in self.metrics.get("models", {}) and name != "majority"
                             and (self.directory / f"{name}.pt").exists()}
+        # Keep non-model references in training artifacts out of app metrics/API.
+        self.metrics["models"] = {
+            name: self.metrics["models"][name] for name in self.model_names
+        }
         self.models = {}
         self.model_numeric_dim = {}
         for name in self.model_names:

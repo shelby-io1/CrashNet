@@ -10,7 +10,7 @@ CrashNet is a leakage-free road-traffic accident severity prediction project. It
 - `ft_transformer` — feature-token transformer with self-attention across input fields.
 - `cnn1d` — 1D convolution over ordered feature embeddings.
 
-A majority-class reference (`majority`) is included in the tables to expose accuracy inflation from the 84.6% Slight-injury class.
+The app comparisons show the trained neural-network models only. Accuracy is interpreted alongside Macro F1 and per-class recall because the Slight-injury class is much more common.
 
 ### Lab 4 proposed model and ablations
 - `proposed` — residual MLP with feature-attention gating and class-balanced focal loss.

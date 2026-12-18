@@ -1,5 +1,6 @@
 .venv/
 .runtime-deps/
+server*.log
 __pycache__/
 *.py[cod]
 artifacts/.training-*/

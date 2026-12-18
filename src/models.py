@@ -18,7 +18,7 @@ MODEL_DESCRIPTIONS = {
     "cnn1d": "1D convolution over ordered feature embeddings to capture local interactions.",
     "proposed": "Residual MLP with feature attention/gating and focal-loss training for minority severity classes.",
 }
-EVALUATION_NAMES = {**MODEL_NAMES, "majority": "Majority-class reference"}
+EVALUATION_NAMES = dict(MODEL_NAMES)
 
 # configs
 MODEL_CONFIG = {

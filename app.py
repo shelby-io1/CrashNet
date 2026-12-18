@@ -6,6 +6,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from jinja2 import Undefined
 from pydantic import BaseModel
 
 from src.inference import Predictor
@@ -33,8 +34,28 @@ async def lifespan(app):
 app = FastAPI(title="CrashNet", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 templates = Jinja2Templates(directory=ROOT / "templates")
-templates.env.filters["count"] = lambda value: "-" if value is None else f"{int(value):,}"
-templates.env.filters["percent"] = lambda value: "-" if value is None else f"{float(value):.1%}"
+
+
+def format_count(value):
+    if value is None or isinstance(value, Undefined):
+        return "-"
+    try:
+        return f"{int(value):,}"
+    except (TypeError, ValueError):
+        return "-"
+
+
+def format_percent(value):
+    if value is None or isinstance(value, Undefined):
+        return "-"
+    try:
+        return f"{float(value):.1%}"
+    except (TypeError, ValueError):
+        return "-"
+
+
+templates.env.filters["count"] = format_count
+templates.env.filters["percent"] = format_percent
 
 
 class Scenario(BaseModel):

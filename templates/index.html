@@ -127,8 +127,9 @@
         <div class="table-wrap"><table>
           <thead><tr><th scope="col">Model</th><th>Accuracy</th><th>Macro F1</th><th>Weighted F1</th>{% for class in engine.schema.classes %}<th>{{ class.label }} recall</th>{% endfor %}<th>ROC-AUC</th><th>PR-AUC</th><th>Params</th><th>Latency ms</th></tr></thead>
           <tbody>
-            {% for name, metrics in engine.metrics.models.items() %}
-            <tr><th scope="row">{{ evaluation_names[name] }}</th>
+            {% for name, label in engine.model_names.items() %}
+            {% set metrics = engine.metrics.models[name] %}
+            <tr><th scope="row">{{ label }}</th>
               <td>{{ metrics.accuracy|percent }}</td><td>{{ metrics.macro_f1|percent }}</td>
               <td>{{ metrics.weighted_f1|percent }}</td>{% for class in engine.schema.classes %}<td>{{ metrics.per_class[class.label].recall|percent }}</td>{% endfor %}<td>{{ metrics.roc_auc_ovr|percent }}</td><td>{{ metrics.pr_auc_macro|percent if metrics.pr_auc_macro is not none else "-" }}</td><td>{{ metrics.param_count|count if metrics.param_count is defined else "-" }}</td><td>{{ "%.2f"|format(metrics.latency_ms_per_sample) if metrics.latency_ms_per_sample is defined else "-" }}</td>
             </tr>
@@ -140,7 +141,7 @@
         <article class="panel chart">
           <header class="panel-header"><h2>Confusion matrix</h2>
             <select id="matrix-model" aria-label="Confusion matrix model">
-              {% for name, label in evaluation_names.items() if name in engine.metrics.models %}<option value="{{ name }}" {% if name == "mlp" %}selected{% endif %}>{{ label }}</option>{% endfor %}
+              {% for name, label in engine.model_names.items() %}<option value="{{ name }}" {% if name == "mlp" %}selected{% endif %}>{{ label }}</option>{% endfor %}
             </select>
           </header>
           <img id="matrix-img" src="/plots/mlp_confusion.png" alt="Model confusion matrix with counts and row percentages" loading="lazy">
@@ -152,7 +153,7 @@
         </article>
         <article class="panel chart">
           <header class="panel-header"><h2>Training curves</h2>
-            <select id="curve-model" aria-label="Training curves model">{% for name, label in evaluation_names.items() if name in engine.metrics.models %}<option value="{{ name }}" {% if name == "mlp" %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+            <select id="curve-model" aria-label="Training curves model">{% for name, label in engine.model_names.items() %}<option value="{{ name }}" {% if name == "mlp" %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
           </header>
           <img id="curve-img" src="/plots/mlp_history.png" alt="Model training curves" loading="lazy">
           <p>The dotted marker identifies the validation-selected checkpoint.</p>
